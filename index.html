@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="２番くじ — 2026年5月発売！全国コンビニ・ホビーショップに登場。1回800円・ハズレなし。">
+  <title>２番くじ | 公式サイト</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ヘッダー -->
+  <header class="header" role="banner">
+    <div class="container header__inner">
+      <a href="#" class="header__logo"><span class="text-gold">２番くじ</span></a>
+      <a href="#store" class="btn btn-primary header__cta">取扱店を探す</a>
+    </div>
+  </header>
+
+
+  <!-- ヒーローセクション -->
+  <section class="hero" aria-label="メインビジュアル">
+    <div class="hero__bg" aria-hidden="true"></div>
+    <div class="hero__grid" aria-hidden="true"></div>
+    <canvas id="particles-canvas" aria-hidden="true"></canvas>
+
+    <div class="container">
+      <div class="hero__inner">
+
+        <!-- テキスト側 -->
+        <div class="hero__text">
+          <p class="hero__badge fade-in">2026年5月 全国一斉発売</p>
+
+          <h1 class="hero__title fade-in fade-in--delay-1">
+            <span class="hero__title-en">NIBAN KUJI</span>
+            <span class="text-gold">２番くじ</span>
+          </h1>
+
+          <p class="hero__catch fade-in fade-in--delay-2">
+            ハズレなし。全員に当たりが届く、<br>
+            新感覚エンタメくじ、ついに解禁。
+          </p>
+
+          <div class="hero__price fade-in fade-in--delay-3">
+            <span class="hero__price-label">1回</span>
+            <span class="hero__price-num">800</span>
+            <span class="hero__price-label">円</span>
+            <span class="hero__price-tax">（税込）</span>
+          </div>
+
+          <div class="hero__actions fade-in fade-in--delay-4">
+            <a href="#prizes" class="btn btn-primary">賞品を確認する →</a>
+            <button id="store-search-btn" class="btn btn-secondary">取扱店を探す</button>
+          </div>
+        </div>
+
+        <!-- メインキャラクター（SVGイラスト） -->
+        <div class="hero__character fade-in fade-in--delay-2" aria-label="メインキャラクター：ルナ">
+          <svg viewBox="0 0 200 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="魔導士キャラクター ルナ">
+            <!-- 背景オーラリング -->
+            <ellipse cx="100" cy="260" rx="65" ry="12" fill="rgba(147,51,234,0.3)"/>
+            <circle cx="100" cy="140" r="90" fill="none" stroke="rgba(147,51,234,0.15)" stroke-width="1"/>
+            <circle cx="100" cy="140" r="75" fill="none" stroke="rgba(34,211,238,0.1)" stroke-width="1" stroke-dasharray="4 6"/>
+
+            <!-- マント（後ろ） -->
+            <path d="M55 130 Q40 200 45 260 Q80 250 100 255 Q120 250 155 260 Q160 200 145 130 Q130 145 100 148 Q70 145 55 130Z"
+                  fill="url(#mantle-grad)" opacity="0.9"/>
+
+            <!-- 体 -->
+            <rect x="80" y="115" width="40" height="50" rx="8" fill="url(#body-grad)"/>
+
+            <!-- 脚 -->
+            <rect x="82" y="160" width="16" height="50" rx="6" fill="#1a0050"/>
+            <rect x="102" y="160" width="16" height="50" rx="6" fill="#1a0050"/>
+            <!-- ブーツ -->
+            <rect x="80" y="200" width="20" height="16" rx="5" fill="#0d0030"/>
+            <rect x="100" y="200" width="20" height="16" rx="5" fill="#0d0030"/>
+
+            <!-- 左腕 -->
+            <path d="M80 120 Q55 140 50 170 Q58 172 62 170 Q65 148 85 130Z" fill="url(#body-grad)"/>
+            <!-- 右腕（杖を持つ） -->
+            <path d="M120 120 Q145 140 150 170 Q142 172 138 170 Q135 148 115 130Z" fill="url(#body-grad)"/>
+
+            <!-- 杖 -->
+            <line x1="150" y1="168" x2="168" y2="80" stroke="url(#staff-grad)" stroke-width="3" stroke-linecap="round"/>
+            <!-- 杖の先端オーブ -->
+            <circle cx="170" cy="72" r="10" fill="url(#orb-grad)">
+              <animate attributeName="r" values="10;13;10" dur="2s" repeatCount="indefinite"/>
+              <animate attributeName="opacity" values="0.9;1;0.9" dur="2s" repeatCount="indefinite"/>
+            </circle>
+            <!-- オーブのグロー -->
+            <circle cx="170" cy="72" r="16" fill="none" stroke="rgba(34,211,238,0.5)" stroke-width="2">
+              <animate attributeName="r" values="16;22;16" dur="2s" repeatCount="indefinite"/>
+              <animate attributeName="opacity" values="0.5;0.1;0.5" dur="2s" repeatCount="indefinite"/>
+            </circle>
+            <!-- 魔法パーティクル -->
+            <circle cx="160" cy="55" r="2" fill="#22d3ee" opacity="0.8">
+              <animate attributeName="cy" values="55;40;55" dur="3s" repeatCount="indefinite"/>
+              <animate attributeName="opacity" values="0.8;0;0.8" dur="3s" repeatCount="indefinite"/>
+            </circle>
+            <circle cx="178" cy="60" r="1.5" fill="#c084fc" opacity="0.7">
+              <animate attributeName="cy" values="60;42;60" dur="2.5s" repeatCount="indefinite"/>
+              <animate attributeName="cx" values="178;185;178" dur="2.5s" repeatCount="indefinite"/>
+            </circle>
+
+            <!-- 首 -->
+            <rect x="90" y="102" width="20" height="18" rx="6" fill="#f8d0b0"/>
+
+            <!-- 頭 -->
+            <ellipse cx="100" cy="88" rx="26" ry="28" fill="#f8d0b0"/>
+
+            <!-- 髪（後ろ） -->
+            <path d="M74 80 Q70 120 78 140 Q85 115 85 100Z" fill="url(#hair-grad)"/>
+            <path d="M126 80 Q130 120 122 140 Q115 115 115 100Z" fill="url(#hair-grad)"/>
+            <path d="M80 65 Q100 40 120 65 Q115 45 100 40 Q85 45 80 65Z" fill="url(#hair-grad)"/>
+
+            <!-- 髪（前） -->
+            <path d="M78 75 Q82 60 100 58 Q118 60 122 75 Q115 68 100 67 Q85 68 78 75Z" fill="url(#hair-grad)"/>
+            <!-- 前髪 -->
+            <path d="M82 78 Q88 65 95 72Z" fill="url(#hair-grad)"/>
+            <path d="M118 78 Q112 65 105 72Z" fill="url(#hair-grad)"/>
+            <!-- 頭のアホ毛 -->
+            <path d="M100 42 Q104 28 108 32 Q106 38 100 42Z" fill="url(#hair-grad)"/>
+
+            <!-- 目 -->
+            <ellipse cx="91" cy="90" rx="6" ry="7" fill="white"/>
+            <ellipse cx="109" cy="90" rx="6" ry="7" fill="white"/>
+            <ellipse cx="92" cy="91" rx="4" ry="5" fill="#9333ea"/>
+            <ellipse cx="110" cy="91" rx="4" ry="5" fill="#9333ea"/>
+            <circle cx="93" cy="90" r="2.5" fill="#1a0050"/>
+            <circle cx="111" cy="90" r="2.5" fill="#1a0050"/>
+            <!-- 目のハイライト -->
+            <circle cx="94" cy="88" r="1" fill="white"/>
+            <circle cx="112" cy="88" r="1" fill="white"/>
+            <!-- まつ毛 -->
+            <path d="M86 84 Q88 82 90 83" stroke="#2d0060" stroke-width="1" fill="none" stroke-linecap="round"/>
+            <path d="M114 84 Q112 82 110 83" stroke="#2d0060" stroke-width="1" fill="none" stroke-linecap="round"/>
+
+            <!-- 鼻・口 -->
+            <path d="M99 96 Q100 98 101 96" stroke="#d4a090" stroke-width="1" fill="none"/>
+            <path d="M94 102 Q100 107 106 102" stroke="#e07060" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+
+            <!-- 耳 -->
+            <ellipse cx="74" cy="90" rx="5" ry="7" fill="#f8d0b0"/>
+            <ellipse cx="126" cy="90" rx="5" ry="7" fill="#f8d0b0"/>
+
+            <!-- 帽子 -->
+            <path d="M74 74 Q100 40 126 74Z" fill="url(#hat-grad)"/>
+            <ellipse cx="100" cy="74" rx="30" ry="7" fill="url(#hat-brim-grad)"/>
+            <!-- 帽子の星飾り -->
+            <polygon points="100,48 102,54 108,54 103,58 105,64 100,60 95,64 97,58 92,54 98,54"
+                     fill="url(#star-grad)" opacity="0.9"/>
+
+            <!-- マント前面（エッジ） -->
+            <path d="M80 130 Q65 190 70 255 Q85 248 100 252" stroke="url(#edge-grad)" stroke-width="1.5" fill="none" opacity="0.6"/>
+            <path d="M120 130 Q135 190 130 255 Q115 248 100 252" stroke="url(--edge-grad)" stroke-width="1.5" fill="none" opacity="0.6"/>
+
+            <!-- 胸元の宝石 -->
+            <polygon points="100,118 104,124 100,130 96,124" fill="url(#gem-grad)"/>
+            <polygon points="100,118 104,124 100,130 96,124" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="0.5"/>
+
+            <!-- グラデーション定義 -->
+            <defs>
+              <linearGradient id="hair-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#6d28d9"/>
+                <stop offset="100%" stop-color="#4c1d95"/>
+              </linearGradient>
+              <linearGradient id="body-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#2d1060"/>
+                <stop offset="100%" stop-color="#1a0050"/>
+              </linearGradient>
+              <linearGradient id="mantle-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#1e0550"/>
+                <stop offset="50%" stop-color="#150040"/>
+                <stop offset="100%" stop-color="#0d0030"/>
+              </linearGradient>
+              <linearGradient id="hat-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#3b0d8c"/>
+                <stop offset="100%" stop-color="#1a0050"/>
+              </linearGradient>
+              <linearGradient id="hat-brim-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#2d1060"/>
+                <stop offset="50%" stop-color="#4c1d95"/>
+                <stop offset="100%" stop-color="#2d1060"/>
+              </linearGradient>
+              <linearGradient id="staff-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#fde68a"/>
+                <stop offset="100%" stop-color="#92400e"/>
+              </linearGradient>
+              <radialGradient id="orb-grad" cx="40%" cy="35%">
+                <stop offset="0%" stop-color="#a5f3fc"/>
+                <stop offset="60%" stop-color="#22d3ee"/>
+                <stop offset="100%" stop-color="#0891b2"/>
+              </radialGradient>
+              <linearGradient id="star-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fde68a"/>
+                <stop offset="100%" stop-color="#f59e0b"/>
+              </linearGradient>
+              <linearGradient id="edge-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="rgba(147,51,234,0.6)"/>
+                <stop offset="100%" stop-color="rgba(147,51,234,0)"/>
+              </linearGradient>
+              <radialGradient id="gem-grad" cx="50%" cy="30%">
+                <stop offset="0%" stop-color="#a5f3fc"/>
+                <stop offset="100%" stop-color="#22d3ee"/>
+              </radialGradient>
+            </defs>
+          </svg>
+        </div>
+
+      </div><!-- /hero__inner -->
+    </div>
+
+    <!-- スクロールヒント -->
+    <div class="hero__scroll" aria-hidden="true">
+      <span>SCROLL</span>
+      <div class="hero__scroll-line"></div>
+    </div>
+  </section>
+
+
+  <!-- stat-highlight -->
+  <section class="stats section" aria-label="実績数値">
+    <div class="container">
+      <div class="stats__grid">
+        <div class="stat-item stat-item--1 fade-in">
+          <p class="stat-item__num"><span data-count="500" data-suffix="万">0万</span></p>
+          <p class="stat-item__label">累計発行口数</p>
+        </div>
+        <div class="stat-item stat-item--2 fade-in fade-in--delay-1">
+          <p class="stat-item__num"><span data-count="12" data-suffix="種">0種</span></p>
+          <p class="stat-item__label">豪華賞品ラインナップ</p>
+        </div>
+        <div class="stat-item stat-item--3 fade-in fade-in--delay-2">
+          <p class="stat-item__num"><span data-count="8000" data-suffix="+">0+</span></p>
+          <p class="stat-item__label">全国取扱店舗数</p>
+        </div>
+        <div class="stat-item stat-item--4 fade-in fade-in--delay-3">
+          <p class="stat-item__num"><span data-count="100" data-suffix="%">0%</span></p>
+          <p class="stat-item__label">ハズレなし当選率</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- キャラクター紹介セクション -->
+  <section class="characters section" aria-label="登場キャラクター">
+    <div class="container">
+
+      <h2 class="section-title fade-in">登場キャラクター</h2>
+      <div class="divider fade-in"></div>
+      <p class="section-subtitle fade-in">推しを引き当てろ——3人の英雄が待っている</p>
+
+      <div class="characters__grid">
+
+        <!-- キャラクター1：ルナ（魔導士） -->
+        <article class="char-card char-card--1 fade-in" style="--card-color:#22d3ee;--card-glow:rgba(34,211,238,0.12);">
+          <div class="char-card__svg">
+            <svg viewBox="0 0 160 200" xmlns="http://www.w3.org/2000/svg">
+              <!-- マント -->
+              <path d="M40 95 Q25 160 30 195 Q65 185 80 188 Q95 185 130 195 Q135 160 120 95 Q105 108 80 110 Q55 108 40 95Z"
+                    fill="#0d2040" opacity="0.95"/>
+              <!-- 体 -->
+              <rect x="62" y="85" width="36" height="38" rx="7" fill="#0d3060"/>
+              <!-- 脚・ブーツ -->
+              <rect x="64" y="120" width="14" height="38" rx="5" fill="#0a1a3a"/>
+              <rect x="82" y="120" width="14" height="38" rx="5" fill="#0a1a3a"/>
+              <rect x="62" y="150" width="18" height="12" rx="4" fill="#060e20"/>
+              <rect x="80" y="150" width="18" height="12" rx="4" fill="#060e20"/>
+              <!-- 腕 -->
+              <path d="M62 90 Q42 108 38 132 Q46 134 50 132 Q52 112 66 100Z" fill="#0d3060"/>
+              <path d="M98 90 Q118 108 122 132 Q114 134 110 132 Q108 112 94 100Z" fill="#0d3060"/>
+              <!-- 杖 -->
+              <line x1="122" y1="130" x2="136" y2="52" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="137" cy="46" r="8" fill="#22d3ee">
+                <animate attributeName="r" values="8;11;8" dur="2s" repeatCount="indefinite"/>
+              </circle>
+              <circle cx="137" cy="46" r="14" fill="none" stroke="rgba(34,211,238,0.4)" stroke-width="1.5">
+                <animate attributeName="r" values="14;18;14" dur="2s" repeatCount="indefinite"/>
+                <animate attributeName="opacity" values="0.4;0;0.4" dur="2s" repeatCount="indefinite"/>
+              </circle>
+              <!-- 首 -->
+              <rect x="72" y="74" width="16" height="14" rx="5" fill="#f0c8a0"/>
+              <!-- 頭 -->
+              <ellipse cx="80" cy="62" rx="22" ry="24" fill="#f0c8a0"/>
+              <!-- 後ろ髪 -->
+              <path d="M58 58 Q54 95 62 108 Q68 85 68 74Z" fill="#22d3ee"/>
+              <path d="M102 58 Q106 95 98 108 Q92 85 92 74Z" fill="#22d3ee"/>
+              <!-- 前髪 -->
+              <path d="M60 56 Q80 34 100 56 Q95 42 80 39 Q65 42 60 56Z" fill="#22d3ee"/>
+              <path d="M64 60 Q70 48 76 55Z" fill="#0891b2"/>
+              <path d="M96 60 Q90 48 84 55Z" fill="#0891b2"/>
+              <!-- 目 -->
+              <ellipse cx="72" cy="64" rx="5" ry="6" fill="white"/>
+              <ellipse cx="88" cy="64" rx="5" ry="6" fill="white"/>
+              <circle cx="73" cy="65" r="3.5" fill="#22d3ee"/>
+              <circle cx="89" cy="65" r="3.5" fill="#22d3ee"/>
+              <circle cx="73" cy="65" r="2" fill="#0a2040"/>
+              <circle cx="89" cy="65" r="2" fill="#0a2040"/>
+              <circle cx="74" cy="63" r="0.8" fill="white"/>
+              <circle cx="90" cy="63" r="0.8" fill="white"/>
+              <!-- 口 -->
+              <path d="M76 73 Q80 76 84 73" stroke="#c07060" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+              <!-- 耳 -->
+              <ellipse cx="58" cy="64" rx="4" ry="6" fill="#f0c8a0"/>
+              <ellipse cx="102" cy="64" rx="4" ry="6" fill="#f0c8a0"/>
+              <!-- 帽子 -->
+              <path d="M58 55 Q80 26 102 55Z" fill="#0891b2"/>
+              <ellipse cx="80" cy="55" rx="25" ry="6" fill="#0e6080"/>
+              <polygon points="80,32 82,38 88,38 83,42 85,48 80,44 75,48 77,42 72,38 78,38" fill="#fde68a"/>
+              <!-- 胸元 -->
+              <polygon points="80,90 84,96 80,102 76,96" fill="#22d3ee"/>
+              <defs>
+                <radialGradient id="c1-bg" cx="50%" cy="30%">
+                  <stop offset="0%" stop-color="rgba(34,211,238,0.2)"/>
+                  <stop offset="100%" stop-color="transparent"/>
+                </radialGradient>
+              </defs>
+            </svg>
+          </div>
+          <h3 class="char-card__name" style="color:#22d3ee;">ルナ</h3>
+          <p class="char-card__role" style="color:#22d3ee;">LUNA — 蒼の魔導士</p>
+          <p class="char-card__desc">神秘の力を操る天才魔導士。無口だが仲間への愛は誰より深い。その瞳に宿る光は、世界の命運を映す。</p>
+        </article>
+
+        <!-- キャラクター2：レイ（戦士） -->
+        <article class="char-card char-card--2 fade-in fade-in--delay-1" style="--card-color:#f472b6;--card-glow:rgba(244,114,182,0.12);">
+          <div class="char-card__svg">
+            <svg viewBox="0 0 160 200" xmlns="http://www.w3.org/2000/svg">
+              <!-- スカート -->
+              <path d="M50 110 Q35 170 40 196 Q65 186 80 190 Q95 186 120 196 Q125 170 110 110 Q95 122 80 124 Q65 122 50 110Z"
+                    fill="#6b0030"/>
+              <!-- 体（甲冑風） -->
+              <rect x="60" y="82" width="40" height="40" rx="8" fill="#9b0040"/>
+              <!-- 肩甲 -->
+              <ellipse cx="55" cy="88" rx="12" ry="8" fill="#7b0030"/>
+              <ellipse cx="105" cy="88" rx="12" ry="8" fill="#7b0030"/>
+              <!-- 腕 -->
+              <path d="M60 88 Q38 105 34 130 Q42 133 46 130 Q48 108 64 98Z" fill="#9b0040"/>
+              <path d="M100 88 Q122 105 126 130 Q118 133 114 130 Q112 108 96 98Z" fill="#9b0040"/>
+              <!-- 剣（右手） -->
+              <rect x="126" y="80" width="4" height="60" rx="2" fill="url(#sword-grad)" transform="rotate(20,126,80)"/>
+              <rect x="115" y="100" width="18" height="3" rx="1" fill="#fbbf24"/>
+              <rect x="122" y="95" width="6" height="6" rx="1" fill="#fde68a"/>
+              <!-- 盾（左手） -->
+              <path d="M28 110 Q22 130 28 148 Q38 158 44 148 Q50 130 44 110 Z" fill="#7b0030"/>
+              <path d="M30 115 Q25 133 30 147 Q38 154 42 147 Q47 133 42 115Z" fill="#9b0040"/>
+              <polygon points="36,122 38,128 44,128 39,132 41,138 36,134 31,138 33,132 28,128 34,128" fill="#fbbf24"/>
+              <!-- 脚 -->
+              <rect x="64" y="118" width="14" height="42" rx="5" fill="#5a0025"/>
+              <rect x="82" y="118" width="14" height="42" rx="5" fill="#5a0025"/>
+              <rect x="62" y="152" width="18" height="12" rx="4" fill="#3a0015"/>
+              <rect x="80" y="152" width="18" height="12" rx="4" fill="#3a0015"/>
+              <!-- 首 -->
+              <rect x="72" y="72" width="16" height="14" rx="5" fill="#f8c8a8"/>
+              <!-- 頭 -->
+              <ellipse cx="80" cy="58" rx="22" ry="24" fill="#f8c8a8"/>
+              <!-- 後ろ髪（長い） -->
+              <path d="M58 54 Q50 110 60 145 Q70 110 68 74Z" fill="#e11d48"/>
+              <path d="M102 54 Q110 110 100 145 Q90 110 92 74Z" fill="#e11d48"/>
+              <rect x="56" y="130" width="10" height="30" rx="5" fill="#e11d48" transform="rotate(-8,56,130)"/>
+              <rect x="94" y="130" width="10" height="30" rx="5" fill="#e11d48" transform="rotate(8,94,130)"/>
+              <!-- 前髪 -->
+              <path d="M60 52 Q80 30 100 52 Q95 38 80 35 Q65 38 60 52Z" fill="#e11d48"/>
+              <path d="M62 58 Q68 44 74 52Z" fill="#be123c"/>
+              <path d="M98 58 Q92 44 86 52Z" fill="#be123c"/>
+              <!-- ヘアピン -->
+              <rect x="88" y="36" width="10" height="2" rx="1" fill="#fbbf24" transform="rotate(-20,88,36)"/>
+              <!-- 目 -->
+              <ellipse cx="71" cy="60" rx="5" ry="6" fill="white"/>
+              <ellipse cx="89" cy="60" rx="5" ry="6" fill="white"/>
+              <circle cx="72" cy="61" r="3.5" fill="#f472b6"/>
+              <circle cx="90" cy="61" r="3.5" fill="#f472b6"/>
+              <circle cx="72" cy="61" r="2" fill="#3a0015"/>
+              <circle cx="90" cy="61" r="2" fill="#3a0015"/>
+              <circle cx="73" cy="59" r="0.8" fill="white"/>
+              <circle cx="91" cy="59" r="0.8" fill="white"/>
+              <!-- まつ毛 -->
+              <path d="M67 55 Q69 53 71 54" stroke="#3a0015" stroke-width="1" fill="none" stroke-linecap="round"/>
+              <path d="M93 55 Q91 53 89 54" stroke="#3a0015" stroke-width="1" fill="none" stroke-linecap="round"/>
+              <!-- 口 -->
+              <path d="M76 69 Q80 73 84 69" stroke="#c05060" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+              <!-- 耳 -->
+              <ellipse cx="58" cy="60" rx="4" ry="6" fill="#f8c8a8"/>
+              <ellipse cx="102" cy="60" rx="4" ry="6" fill="#f8c8a8"/>
+              <!-- 王冠 -->
+              <path d="M62 46 L66 38 L72 44 L80 34 L88 44 L94 38 L98 46Z" fill="#fbbf24"/>
+              <ellipse cx="80" cy="46" rx="20" ry="4" fill="#f59e0b"/>
+              <circle cx="66" cy="38" r="2" fill="#f472b6"/>
+              <circle cx="80" cy="34" r="2" fill="#22d3ee"/>
+              <circle cx="94" cy="38" r="2" fill="#f472b6"/>
+              <!-- 胸元ハート -->
+              <path d="M78,88 C78,84 72,84 72,90 C72,94 78,98 80,100 C82,98 88,94 88,90 C88,84 82,84 82,88 C81,86 79,86 78,88Z" fill="#f472b6"/>
+              <defs>
+                <linearGradient id="sword-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#e0e8ff"/>
+                  <stop offset="50%" stop-color="#c0c8f0"/>
+                  <stop offset="100%" stop-color="#8090c0"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <h3 class="char-card__name" style="color:#f472b6;">レイ</h3>
+          <p class="char-card__role" style="color:#f472b6;">REI — 紅蓮の剣士</p>
+          <p class="char-card__desc">最年少にして王国最強の女剣士。熱血で真っ直ぐな性格。戦場では誰よりも輝く。</p>
+        </article>
+
+        <!-- キャラクター3：ゼン（忍者） -->
+        <article class="char-card char-card--3 fade-in fade-in--delay-2" style="--card-color:#e8b84b;--card-glow:rgba(232,184,75,0.12);">
+          <div class="char-card__svg">
+            <svg viewBox="0 0 160 200" xmlns="http://www.w3.org/2000/svg">
+              <!-- 袴 -->
+              <path d="M52 108 Q38 168 42 195 Q65 184 80 188 Q95 184 118 195 Q122 168 108 108 Q95 120 80 123 Q65 120 52 108Z"
+                    fill="#1a1208"/>
+              <!-- 体（忍者装束） -->
+              <rect x="62" y="80" width="36" height="40" rx="7" fill="#1a1208"/>
+              <!-- たすき -->
+              <path d="M62 85 L98 118" stroke="#e8b84b" stroke-width="2" opacity="0.7"/>
+              <path d="M98 85 L62 118" stroke="#e8b84b" stroke-width="2" opacity="0.7"/>
+              <!-- 腕 -->
+              <path d="M62 86 Q40 104 36 128 Q44 131 48 128 Q50 108 66 98Z" fill="#1a1208"/>
+              <path d="M98 86 Q120 104 124 128 Q116 131 112 128 Q110 108 94 98Z" fill="#1a1208"/>
+              <!-- 手裏剣（右手） -->
+              <g transform="translate(124,115) rotate(45)">
+                <polygon points="0,-14 3,-3 14,0 3,3 0,14 -3,3 -14,0 -3,-3" fill="#c8a030">
+                  <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="4s" repeatCount="indefinite"/>
+                </polygon>
+              </g>
+              <!-- 脚 -->
+              <rect x="64" y="118" width="14" height="40" rx="5" fill="#0f0b04"/>
+              <rect x="82" y="118" width="14" height="40" rx="5" fill="#0f0b04"/>
+              <rect x="62" y="150" width="18" height="12" rx="4" fill="#080604"/>
+              <rect x="80" y="150" width="18" height="12" rx="4" fill="#080604"/>
+              <!-- 首 -->
+              <rect x="72" y="68" width="16" height="16" rx="5" fill="#d4a878"/>
+              <!-- マフラー（口元隠す） -->
+              <rect x="58" y="68" width="44" height="18" rx="6" fill="#1a1208"/>
+              <rect x="60" y="72" width="40" height="8" rx="4" fill="#252010"/>
+              <!-- 頭 -->
+              <ellipse cx="80" cy="52" rx="22" ry="24" fill="#d4a878"/>
+              <!-- 後ろ髪 -->
+              <path d="M58 48 Q52 90 60 115 Q68 88 68 70Z" fill="#2a1a00"/>
+              <path d="M102 48 Q108 90 100 115 Q92 88 92 70Z" fill="#2a1a00"/>
+              <!-- 前髪（ボサボサ） -->
+              <path d="M60 48 Q80 24 100 48 Q95 34 80 31 Q65 34 60 48Z" fill="#2a1a00"/>
+              <path d="M62 54 Q67 40 73 48Z" fill="#1a0e00"/>
+              <path d="M98 54 Q93 40 87 48Z" fill="#1a0e00"/>
+              <path d="M74 52 Q78 40 82 48Z" fill="#1a0e00"/>
+              <!-- 目（鋭い） -->
+              <ellipse cx="71" cy="54" rx="5.5" ry="5" fill="white"/>
+              <ellipse cx="89" cy="54" rx="5.5" ry="5" fill="white"/>
+              <ellipse cx="72" cy="55" rx="4" ry="4" fill="#e8b84b"/>
+              <ellipse cx="90" cy="55" rx="4" ry="4" fill="#e8b84b"/>
+              <circle cx="72" cy="55" r="2.5" fill="#1a0a00"/>
+              <circle cx="90" cy="55" r="2.5" fill="#1a0a00"/>
+              <circle cx="73" cy="53" r="0.9" fill="white"/>
+              <circle cx="91" cy="53" r="0.9" fill="white"/>
+              <!-- きつい眉 -->
+              <path d="M66 48 Q70 45 75 47" stroke="#1a0a00" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+              <path d="M94 48 Q90 45 85 47" stroke="#1a0a00" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+              <!-- 耳 -->
+              <ellipse cx="58" cy="54" rx="4" ry="6" fill="#d4a878"/>
+              <ellipse cx="102" cy="54" rx="4" ry="6" fill="#d4a878"/>
+              <!-- 頭巾の紐 -->
+              <path d="M58 60 Q56 72 58 78" stroke="#e8b84b" stroke-width="1" fill="none"/>
+              <path d="M102 60 Q104 72 102 78" stroke="#e8b84b" stroke-width="1" fill="none"/>
+              <!-- 忍者ヘアバンド -->
+              <rect x="60" y="40" width="40" height="7" rx="3" fill="#252010"/>
+              <rect x="75" y="38" width="10" height="11" rx="2" fill="#e8b84b" opacity="0.8"/>
+              <!-- 額の六芒星 -->
+              <text x="80" y="47" text-anchor="middle" fill="#1a0a00" font-size="6" font-weight="bold">忍</text>
+              <!-- 腰の巻物 -->
+              <rect x="70" y="115" width="20" height="6" rx="3" fill="#e8b84b" opacity="0.8"/>
+            </svg>
+          </div>
+          <h3 class="char-card__name" style="color:#e8b84b;">ゼン</h3>
+          <p class="char-card__role" style="color:#e8b84b;">ZEN — 黄金の忍</p>
+          <p class="char-card__desc">影に生きる伝説の忍者。飄々とした態度とは裏腹に、一刃で決着をつける圧倒的な実力を持つ。</p>
+        </article>
+
+      </div><!-- /characters__grid -->
+    </div>
+  </section>
+
+
+  <!-- 賞品ラインナップ -->
+  <section class="prizes section" id="prizes" aria-label="賞品一覧">
+    <div class="container">
+      <h2 class="section-title fade-in">賞品ラインナップ</h2>
+      <div class="divider fade-in"></div>
+      <p class="section-subtitle fade-in">A賞〜ラスト賞まで、全部ほしい豪華ラインナップ</p>
+
+      <div class="prizes__grid" role="list">
+
+        <article class="prize-card prize-card--a fade-in" role="listitem">
+          <div class="prize-card__label">A</div>
+          <div>
+            <h3 class="prize-card__name">プレミアムフィギュア（全高28cm）</h3>
+            <p class="prize-card__desc">全3種 / 精密塗装・限定カラーバリアント</p>
+          </div>
+          <div class="prize-card__count">
+            <span class="prize-card__count-num">3</span>
+            <span class="prize-card__count-label">種</span>
+          </div>
+        </article>
+
+        <article class="prize-card prize-card--b fade-in fade-in--delay-1" role="listitem">
+          <div class="prize-card__label">B</div>
+          <div>
+            <h3 class="prize-card__name">アクリルスタンド（大）</h3>
+            <p class="prize-card__desc">全3種 / 高精細印刷・デスク映え</p>
+          </div>
+          <div class="prize-card__count">
+            <span class="prize-card__count-num">3</span>
+            <span class="prize-card__count-label">種</span>
+          </div>
+        </article>
+
+        <article class="prize-card prize-card--c fade-in fade-in--delay-2" role="listitem">
+          <div class="prize-card__label">C</div>
+          <div>
+            <h3 class="prize-card__name">ビッグタオル（100×60cm）</h3>
+            <p class="prize-card__desc">全3種 / フルグラフィック印刷</p>
+          </div>
+          <div class="prize-card__count">
+            <span class="prize-card__count-num">3</span>
+            <span class="prize-card__count-label">種</span>
+          </div>
+        </article>
+
+        <article class="prize-card prize-card--d fade-in" role="listitem">
+          <div class="prize-card__label">D</div>
+          <div>
+            <h3 class="prize-card__name">ラバーストラップ</h3>
+            <p class="prize-card__desc">全6種 / カバン・スマホに</p>
+          </div>
+          <div class="prize-card__count">
+            <span class="prize-card__count-num">6</span>
+            <span class="prize-card__count-label">種</span>
+          </div>
+        </article>
+
+        <article class="prize-card prize-card--e fade-in fade-in--delay-1" role="listitem">
+          <div class="prize-card__label">E</div>
+          <div>
+            <h3 class="prize-card__name">ブロマイド（A4 光沢仕上げ）</h3>
+            <p class="prize-card__desc">全8種 / 額装にぴったり</p>
+          </div>
+          <div class="prize-card__count">
+            <span class="prize-card__count-num">8</span>
+            <span class="prize-card__count-label">種</span>
+          </div>
+        </article>
+
+        <article class="prize-card prize-card--last fade-in fade-in--delay-2" role="listitem">
+          <div class="prize-card__label" style="font-size:0.65rem;">LAST</div>
+          <div>
+            <h3 class="prize-card__name" style="color:#ff6b6b;">超限定フィギュア（全高40cm）</h3>
+            <p class="prize-card__desc" style="color:#ff9999;">全国に1体。あなたの元へ届くか——</p>
+          </div>
+          <div class="prize-card__count">
+            <span class="prize-card__count-num" style="color:#ef4444;">1</span>
+            <span class="prize-card__count-label">体</span>
+          </div>
+        </article>
+
+      </div>
+
+      <div style="text-align:center; margin-top:2rem;" class="fade-in">
+        <span class="hashtag">#２番くじ</span>
+        <span class="hashtag">#当たった</span>
+        <span class="hashtag">#推し活</span>
+        <span class="hashtag">#ルナ推し</span>
+        <span class="hashtag">#レイ推し</span>
+        <span class="hashtag">#ゼン推し</span>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- 参加方法 -->
+  <section class="how section" id="how" aria-label="参加方法">
+    <div class="container">
+      <h2 class="section-title fade-in">参加方法</h2>
+      <div class="divider fade-in"></div>
+      <p class="section-subtitle fade-in">3ステップで簡単に参加</p>
+
+      <ol class="how__steps">
+        <li class="step step--1 fade-in">
+          <div class="step__num">1</div>
+          <div>
+            <h3 class="step__title">取扱店舗へ行く</h3>
+            <p class="step__desc">全国のコンビニ・ホビーショップ・家電量販店で展開予定。「店舗を探す」から近くのお店を検索できます。</p>
+          </div>
+        </li>
+        <li class="step step--2 fade-in fade-in--delay-1">
+          <div class="step__num">2</div>
+          <div>
+            <h3 class="step__title">くじを引く（1回800円）</h3>
+            <p class="step__desc">1回800円（税込）。1回から購入OK。ハズレなしなので安心して引けます。何回でもどうぞ。</p>
+          </div>
+        </li>
+        <li class="step step--3 fade-in fade-in--delay-2">
+          <div class="step__num">3</div>
+          <div>
+            <h3 class="step__title">賞品ゲット＆SNSで投稿</h3>
+            <p class="step__desc">当たった賞品を <strong>#２番くじ</strong> で投稿！ 公式アカウントがリポストするかも。推し活をシェアしよう。</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+
+  <!-- FAQ -->
+  <section class="faq section" id="faq" aria-label="よくある質問">
+    <div class="container">
+      <h2 class="section-title fade-in">よくある質問</h2>
+      <div class="divider fade-in"></div>
+
+      <dl class="faq__list fade-in">
+
+        <div class="faq-item">
+          <dt><button class="faq-item__question" aria-expanded="false">
+            ハズレはありますか？
+            <span class="faq-item__icon" aria-hidden="true">+</span>
+          </button></dt>
+          <dd class="faq-item__answer"><p>２番くじはハズレなし設計です。A賞〜E賞のいずれかが必ず当たります。ラスト賞は全国1体の超レアアイテム。</p></dd>
+        </div>
+
+        <div class="faq-item">
+          <dt><button class="faq-item__question" aria-expanded="false">
+            1回いくら？何回まで引けますか？
+            <span class="faq-item__icon" aria-hidden="true">+</span>
+          </button></dt>
+          <dd class="faq-item__answer"><p>1回800円（税込）。回数制限はありませんが、在庫がなくなり次第その店舗での販売は終了となります。</p></dd>
+        </div>
+
+        <div class="faq-item">
+          <dt><button class="faq-item__question" aria-expanded="false">
+            どこで買えますか？
+            <span class="faq-item__icon" aria-hidden="true">+</span>
+          </button></dt>
+          <dd class="faq-item__answer"><p>全国のコンビニエンスストア・ホビーショップ・家電量販店で取り扱い予定です。「取扱店を探す」からご確認ください。</p></dd>
+        </div>
+
+        <div class="faq-item">
+          <dt><button class="faq-item__question" aria-expanded="false">
+            発売日はいつ？
+            <span class="faq-item__icon" aria-hidden="true">+</span>
+          </button></dt>
+          <dd class="faq-item__answer"><p>2026年5月を予定しています。詳しい日程は公式SNSでお知らせします。<strong>#２番くじ</strong> をフォローしてお見逃しなく！</p></dd>
+        </div>
+
+      </dl>
+    </div>
+  </section>
+
+
+  <!-- 最終CTA -->
+  <section class="cta-section section" id="store" aria-label="購入案内">
+    <div class="container cta-section__inner">
+      <h2 class="cta-section__title fade-in">
+        さあ、<span class="text-gold">あなたの番</span>だ。
+      </h2>
+      <p class="cta-section__sub fade-in">全国取扱店舗にて 2026年5月より順次販売開始</p>
+
+      <div class="cta-section__actions fade-in">
+        <button id="store-search-btn" class="btn btn-primary">近くの取扱店を探す →</button>
+        <a href="#prizes" class="btn btn-secondary">賞品をもう一度見る</a>
+      </div>
+
+      <div class="share-buttons fade-in" role="group" aria-label="SNSでシェア">
+        <button class="share-btn" data-share="x">𝕏 でシェア</button>
+        <button class="share-btn" data-share="line">LINE でシェア</button>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- フッター -->
+  <footer class="footer" role="contentinfo">
+    <div class="container footer__inner">
+      <p class="footer__logo"><span class="text-gold">２番くじ</span></p>
+      <nav class="footer__links" aria-label="フッターナビ">
+        <a href="#">利用規約</a>
+        <a href="#">プライバシーポリシー</a>
+        <a href="#">お問い合わせ</a>
+        <a href="#">公式X</a>
+      </nav>
+      <p class="footer__copy">&copy; 2026 ２番くじ. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
